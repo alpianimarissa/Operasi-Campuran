@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Interaktif Operasi Campuran Matematika (15 Soal)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Inter & Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+        }
+        .font-heading {
+            font-family: 'Outfit', sans-serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
+
+    <!-- Header / Top Bar -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-700 to-purple-600 flex items-center justify-center text-white font-bold font-heading text-lg shadow-md shadow-indigo-200">
+                    15
+                </div>
+                <div>
+                    <h1 class="font-heading font-bold text-base md:text-lg text-slate-800 leading-tight">Kuis Operasi Campuran</h1>
+                    <p class="text-xs text-slate-500 font-medium">Uji Kemampuan KUKABATAKU • 15 Soal Baru</p>
+                </div>
+            </div>
+
+            <!-- Quiz Timer & Score Badge -->
+            <div class="flex items-center space-x-3" id="quizStatsHeader">
+                <div class="px-3 py-1.5 bg-slate-100 rounded-xl border border-slate-200 flex items-center gap-1.5 text-xs font-semibold text-slate-600">
+                    <span>⏱️</span>
+                    <span id="timerText">00:00</span>
+                </div>
+                <div class="px-3 py-1.5 bg-indigo-50 border border-indigo-100 rounded-xl text-xs font-bold text-indigo-700">
+                    Skor: <span id="headerScore">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Global Progress Bar -->
+        <div class="w-full bg-slate-100 h-1.5 overflow-hidden">
+            <div id="quizProgressBar" class="bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-500 h-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-4xl mx-auto px-4 py-6 md:py-8 flex-grow w-full">
+
+        <!-- WELCOME SCREEN -->
+        <section id="welcomeScreen" class="block space-y-6 animate-fadeIn">
+            <div class="bg-gradient-to-br from-indigo-700 via-indigo-800 to-purple-900 rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
+                <div class="absolute -right-12 -bottom-12 w-64 h-64 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-white/15 rounded-full text-xs font-semibold uppercase tracking-wider mb-4 backdrop-blur-md border border-white/10">
+                    <span>⚡</span> Tantangan Matematika Interaktif
+                </span>
+                
+                <h2 class="font-heading text-2xl sm:text-4xl font-extrabold mb-3 leading-tight">
+                    Siap Menguasai 15 Soal Operasi Campuran?
+                </h2>
+                <p class="text-indigo-100 text-sm sm:text-base leading-relaxed max-w-2xl">
+                    Uji pemahamanmu tentang hirarki operasi matematika (**KUKABATAKU**: Kurung, Kali/Bagi, Tambah/Kurang). Soal telah disusun dengan variasi lengkap tanpa ada pengulangan!
+                </p>
+
+                <div class="grid sm:grid-cols-3 gap-3 mt-8">
+                    <div class="bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/10">
+                        <div class="text-xl mb-1">🎯</div>
+                        <h4 class="font-heading font-bold text-sm">15 Soal Bertingkat</h4>
+                        <p class="text-xs text-indigo-200 mt-0.5">Dari operasi dasar hingga soal cerita aplikasi.</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/10">
+                        <div class="text-xl mb-1">💡</div>
+                        <h4 class="font-heading font-bold text-sm">Pembahasan Lengkap</h4>
+                        <p class="text-xs text-indigo-200 mt-0.5">Penjelasan langkah demi langkah untuk tiap nomor.</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/10">
+                        <div class="text-xl mb-1">🏆</div>
+                        <h4 class="font-heading font-bold text-sm">Evaluasi Instant</h4>
+                        <p class="text-xs text-indigo-200 mt-0.5">Laporan skor, akurasi, dan statistik pengerjaan.</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/10">
+                    <div class="text-xs text-indigo-200">
+                        Aturan Poin: +10 poin per jawaban benar • Bonus ketelitian!
+                    </div>
+                    <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-3.5 bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-bold text-sm rounded-2xl shadow-lg shadow-emerald-900/30 transition flex items-center justify-center gap-2">
+                        Mulai Kuis Sekarang <span>🚀</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUIZ ACTIVE SCREEN -->
+        <section id="quizScreen" class="hidden space-y-6">
+
+            <!-- Quick Navigation Palette -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Navigasi Soal</span>
+                    <span class="text-xs text-indigo-600 font-semibold" id="questionCounterText">Soal 1 dari 15</span>
+                </div>
+                <div id="questionPalette" class="flex flex-wrap gap-2">
+                    <!-- Dynamic Palette Buttons generated in JS -->
+                </div>
+            </div>
+
+            <!-- Main Question Card -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-sm relative">
+                
+                <!-- Question Meta Header -->
+                <div class="flex items-center justify-between gap-2 mb-4">
+                    <span id="questionCategory" class="px-3 py-1 bg-indigo-50 text-indigo-700 border border-indigo-100 rounded-full text-xs font-bold">
+                        Kategori Soal
+                    </span>
+                    <button onclick="toggleHint()" id="hintBtn" class="text-xs font-semibold text-amber-600 hover:text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full transition flex items-center gap-1">
+                        💡 Petunjuk
+                    </button>
+                </div>
+
+                <!-- Hint Box (Initially Hidden) -->
+                <div id="hintBox" class="hidden mb-4 p-3 bg-amber-50/80 border border-amber-200 rounded-xl text-xs text-amber-900 leading-relaxed animate-fadeIn">
+                    <span class="font-bold">💡 Hint:</span> <span id="hintContent">...</span>
+                </div>
+
+                <!-- Question Text -->
+                <div class="mb-6">
+                    <h3 id="questionText" class="font-heading text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+                        Teks pertanyaan...
+                    </h3>
+                </div>
+
+                <!-- Options Grid -->
+                <div id="optionsGrid" class="grid sm:grid-cols-2 gap-3 mb-6">
+                    <!-- Dynamic Options Buttons -->
+                </div>
+
+                <!-- Step-by-Step Explanation Box (Revealed after selection) -->
+                <div id="explanationBox" class="hidden p-4 rounded-2xl border text-xs sm:text-sm space-y-2 animate-fadeIn mb-6">
+                    <div class="font-bold text-slate-800 flex items-center gap-2">
+                        <span id="explanationIcon">📖</span> Pembahasan KUKABATAKU:
+                    </div>
+                    <div id="explanationContent" class="text-slate-600 leading-relaxed font-mono">
+                        <!-- Step by step text -->
+                    </div>
+                </div>
+
+                <!-- Navigation Action Buttons -->
+                <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                    <button onclick="prevQuestion()" id="prevBtn" class="px-4 py-2.5 border border-slate-200 hover:bg-slate-50 text-slate-600 font-semibold text-xs rounded-xl transition disabled:opacity-40 disabled:hover:bg-transparent">
+                        ← Soal Sebelumnya
+                    </button>
+
+                    <div class="flex items-center gap-2">
+                        <button onclick="nextQuestion()" id="nextBtn" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl shadow-sm transition">
+                            Soal Selanjutnya →
+                        </button>
+                        <button onclick="submitQuiz()" id="finishBtn" class="hidden px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs rounded-xl shadow-sm transition">
+                            Selesaikan Kuis 🏁
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESULT SUMMARY SCREEN -->
+        <section id="resultScreen" class="hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-lg text-center relative overflow-hidden">
+                <div class="inline-block p-4 bg-indigo-50 text-indigo-600 rounded-3xl text-4xl mb-4">
+                    🏆
+                </div>
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-800 mb-2">Hasil Kuis Operasi Campuran</h2>
+                <p id="resultSubtitle" class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto mb-6">
+                    Selamat! Kamu telah menyelesaikan seluruh 15 soal operasi campuran.
+                </p>
+
+                <!-- Score Big Badge -->
+                <div class="bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-100 rounded-3xl p-6 max-w-sm mx-auto mb-8 shadow-inner">
+                    <span class="text-xs font-bold text-indigo-500 uppercase tracking-wider block mb-1">TOTAL SKOR KAMU</span>
+                    <div id="finalScoreText" class="font-heading text-5xl font-extrabold text-indigo-700 mb-1">0</div>
+                    <div id="finalAccuracyText" class="text-xs font-bold text-slate-600">Akurasi: 0%</div>
+                </div>
+
+                <!-- Breakdown Cards -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-left mb-8">
+                    <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                        <span class="text-xs text-slate-400 font-semibold block">Benar</span>
+                        <span id="statCorrect" class="font-heading text-xl font-bold text-emerald-600">0</span>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                        <span class="text-xs text-slate-400 font-semibold block">Salah</span>
+                        <span id="statWrong" class="font-heading text-xl font-bold text-rose-500">0</span>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                        <span class="text-xs text-slate-400 font-semibold block">Terjawab</span>
+                        <span id="statAnswered" class="font-heading text-xl font-bold text-indigo-600">0 / 15</span>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                        <span class="text-xs text-slate-400 font-semibold block">Waktu</span>
+                        <span id="statTime" class="font-heading text-xl font-bold text-slate-700">00:00</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <button onclick="reviewAnswers()" class="px-6 py-3 border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs rounded-xl transition">
+                        🔍 Tinjau Ulang Soal & Pembahasan
+                    </button>
+                    <button onclick="restartQuiz()" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-md transition">
+                        🔄 Coba Lagi Kuis
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-auto">
+        <div class="max-w-5xl mx-auto px-4 text-center text-xs text-slate-400">
+            Kuis Interaktif Operasi Campuran Matematika (KUKABATAKU) &copy; 2026
+        </div>
+    </footer>
+
+    <script>
+        // -------------------------------------------------------------
+        // 15 UNIQUE MATH QUESTIONS DATASET (CLEAN HTML FORMAT)
+        // -------------------------------------------------------------
+        const questionsData = [
+            {
+                id: 1,
+                category: "Operasi Dasar KUKABATAKU",
+                question: "Berapakah hasil dari <span class=\"font-mono font-bold bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200 text-indigo-700\">30 − 12 ÷ 4 × 3 + 5</span>?",
+                options: ["21", "26", "32", "18"],
+                correct: 1, // 26
+                hint: "Utamakan pembagian dan perkalian berurutan dari kiri ke kanan sebelum pengurangan dan penjumlahan.",
+                explanation: "1) Bagi dulu: 12 ÷ 4 = 3<br>2) Kalikan: 3 × 3 = 9<br>3) Pengurangan & Penjumlahan dari kiri: 30 − 9 + 5 = 21 + 5 = 26."
+            },
+            {
+                id: 2,
+                category: "Penguasaan Tanda Kurung",
+                question: "Tentukan hasil dari operasi hitung <span class=\"font-mono font-bold bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200 text-indigo-700\">64 ÷ (16 − 2 × 4)</span>.",
+                options: ["4", "8", "16", "32"],
+                correct: 1, // 8
+                hint: "Selesaikan perkalian di dalam tanda kurung terlebih dahulu.",
+                explanation: "1) Dalam kurung: 2 × 4 = 8<br>2) Kurangkan dalam kurung: 16 − 8 = 8<br>3) Bagi hasil akhir: 64 ÷ 8 = 8."
+            },
+            {
+                id: 3,
+                category: "Bilangan Negatif",
+                question: "Berapakah nilai dari <span class=\"font-mono font-bold bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200 text-indigo-700\">−18 + 36 ÷ (−6) × 2</span>?",
+                options: ["-30", "-6", "18", "-24"],
+                correct: 0, // -30
+                hint: "Ingat aturan tanda bilangan positif/negatif saat pembagian dan perkalian.",
+                explanation: "1) Pembagian: 36 ÷ (−6) = −6<br>2) Perkalian: −6 × 2 = −12<br>3) Penjumlahan: −18 + (−12) = −30."
+            },
+            {
+                id: 4,
+                category: "Kurung Ganda",
+                question: "Hasil dari <span class=\"font-mono font-bold bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200 text-indigo-700\">(14 + 6) × (25 − 18) ÷ 10</span> adalah ...",
+                options: ["10", "12", "14", "20"],
+                correct: 2, // 14
+                hint: "Kerjakan kedua tanda kurung terlebih dahulu.",
+                explanation: "1) Kurung 1: (14 + 6) = 20<br>2) Kurung 2: (25 − 18) = 7<br>3) Perkalian & Pembagian: 20 × 7 ÷ 10 = 140 ÷ 10 = 14."
+            },
+            {
+                id: 5,
+                category: "Kurung Siku Bersarang",
+                question: "Hitunglah nilai dari <span class=\"font-mono font-bold bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200 text-indigo-700\">85 − [3 × (12 − 4) + 16 ÷ 2]</span>.",
+                options: ["45", "51", "53", "62"],
+                correct: 2, // 53
+                hint: "Selesaikan kurung terdalam (12 − 4) terlebih dahulu.",
+                explanation: "1) Kurung dalam: (12 − 4) = 8<br>2) Dalam kurung siku: 3 × 8 + 16 ÷ 2 = 24 + 8 = 32<br>3) Kurangkan: 85 − 32 = 53."
+            },
+            {
+                id: 6,
+                category: "Soal Cerita Aplikasi",
+                question: "Ani membagikan 60 permen kepada 4 temannya sama banyak. Salah satu teman, Budi, memakan 3 permen dan memberikan sisa permennya kepada 2 adiknya sama rata. Berapa permen yang diterima masing-masing adik Budi?",
+                options: ["4 permen", "5 permen", "6 permen", "8 permen"],
+                correct: 2, // 6
+                hint: "Bentuk matematika: [(60 ÷ 4) − 3] ÷ 2",
+                explanation: "1) Permen diterima Budi: 60 ÷ 4 = 15<br>2) Sisa permen Budi: 15 − 3 = 12<br>3) Dibagi ke 2 adik: 12 ÷ 2 = 6 permen."
+            },
+            {
+                id: 7,
+                category: "Campuran Negatif & Positif",
+                question: "Berapakah hasil akhir dari <span class=\"font-mono font-bold bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200 text-indigo-700\">40 + (−5) × 6 − (−18) ÷ 3</span>?",
+                options: ["4", "10", "16", "22"],
+                correct: 2, // 16
+                hint: "Utamakan (−5) × 6 dan (−18) ÷ 3.",
+                explanation: "1) Perkalian: (−5) × 6 = −30<br>2) Pembagian: (−18) ÷ 3 = −6<br>3) Penggabungan: 40 + (−30) − (−6) = 10 + 6 = 16."
+            },
+            {
+                id: 8,
+                category: "Operasi dengan Eksponen",
+                question: "Tentukan hasil dari <span class=\"font-mono font-bold bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200 text-indigo-700\">5² × 2 − 36 ÷ (3 + 1)</span>.",
+                options: ["38", "41", "45", "49"],
+                correct: 1, // 41
+                hint: "Hitung nilai eksponen 5² dan kurung (3 + 1) lebih dulu.",
+                explanation: "1) Eksponen & Kurung: 5² = 25 dan (3 + 1) = 4<br>2) Perkalian & Bagi: 25 × 2 = 50 dan 36 ÷ 4 = 9<br>3) Pengurangan: 50 − 9 = 41."
+            },
+            {
+                id: 9,
+                category: "Soal Cerita Suhu",
+                question: "Suhu awal freezer −12°C. Suhu dinaikkan 3°C setiap jam selama 5 jam, lalu diturunkan lagi 8°C. Berapa suhu akhir freezer?",
+                options: ["-5°C", "-3°C", "3°C", "11°C"],
+                correct: 0, // -5
+                hint: "Bentuk matematika: −12 + (3 × 5) − 8",
+                explanation: "1) Kenaikan suhu total: 3 × 5 = 15°C<br>2) Suhu setelah naik: −12 + 15 = 3°C<br>3) Suhu diturunkan: 3 − 8 = −5°C."
+            },
+            {
+                id: 10,
+                category: "Pecahan Campuran",
+                question: "Tentukan nilai dari pecahan <span class=\"inline-flex flex-col text-center align-middle font-mono font-bold bg-slate-100 px-3 py-1 rounded-lg border border-slate-200 text-indigo-700 text-xs sm:text-sm my-1\"><span class=\"border-b border-slate-300 pb-0.5\">50 − 2 × 7</span><span class=\"pt-0.5\">3² + 3</span></span>.",
+                options: ["2", "3", "4", "6"],
+                correct: 1, // 3
+                hint: "Hitung bagian pembilang (atas) dan penyebut (bawah) secara terpisah dulu.",
+                explanation: "1) Pembilang (atas): 50 − (2 × 7) = 50 − 14 = 36<br>2) Penyebut (bawah): 3² + 3 = 9 + 3 = 12<br>3) Hasil bagi: 36 ÷ 12 = 3."
+            },
+            {
+                id: 11,
+                category: "Substitusi Aljabar",
+                question: "Jika <span class=\"font-mono font-semibold text-indigo-700\">x = 5</span> dan <span class=\"font-mono font-semibold text-indigo-700\">y = −2</span>, hitunglah nilai dari <span class=\"font-mono font-bold bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200 text-indigo-700\">3x² − 4y + (x × y)</span>.",
+                options: ["65", "73", "81", "93"],
+                correct: 1, // 73
+                hint: "Substitusikan nilai x dan y lalu hitung eksponen dan perkalian.",
+                explanation: "1) 3(5²) = 3(25) = 75<br>2) −4(−2) = +8<br>3) (5 × −2) = −10<br>4) Total: 75 + 8 − 10 = 73."
+            },
+            {
+                id: 12,
+                category: "Kurung Bersarang Lanjutan",
+                question: "Berapakah hasil dari <span class=\"font-mono font-bold bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200 text-indigo-700\">100 − [40 ÷ (8 − 3) × 2 + 10]</span>?",
+                options: ["64", "74", "80", "84"],
+                correct: 1, // 74
+                hint: "Kerjakan (8 − 3), lalu bagi dan kali berurutan dari kiri di dalam kurung siku.",
+                explanation: "1) Kurung dalam: 8 − 3 = 5<br>2) Bagi & kali dalam siku: 40 ÷ 5 × 2 = 8 × 2 = 16<br>3) Tambah dalam siku: 16 + 10 = 26<br>4) Pengurangan akhir: 100 − 26 = 74."
+            },
+            {
+                id: 13,
+                category: "Soal Cerita Belanja",
+                question: "Dini membeli 3 pasang sepatu seharga Rp 120.000 per pasang. Ia mendapat potongan diskon total Rp 30.000. Jika ia membayar dengan 4 lembar uang Rp 100.000, berapa uang kembalian Dini?",
+                options: ["Rp 50.000", "Rp 60.000", "Rp 70.000", "Rp 80.000"],
+                correct: 2, // Rp 70.000
+                hint: "Kembalian = Uang Bayar − (Total Harga − Diskon)",
+                explanation: "1) Uang Dini: 4 × 100.000 = 400.000<br>2) Belanjaan net: (3 × 120.000) − 30.000 = 360.000 − 30.000 = 330.000<br>3) Kembalian: 400.000 − 330.000 = Rp 70.000."
+            },
+            {
+                id: 14,
+                category: "Operasi Negatif Beruntun",
+                question: "Berapakah nilai dari <span class=\"font-mono font-bold bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200 text-indigo-700\">(−15 ÷ 3) + 4 × (−7) − (−35)</span>?",
+                options: ["-2", "0", "2", "8"],
+                correct: 2, // 2
+                hint: "Perhatikan perubahan tanda minus bertemu minus: − (−35) = +35.",
+                explanation: "1) Pembagian: −15 ÷ 3 = −5<br>2) Perkalian: 4 × (−7) = −28<br>3) Penggabungan: (−5) + (−28) + 35 = −33 + 35 = 2."
+            },
+            {
+                id: 15,
+                category: "Operasi Campuran Panjang",
+                question: "Tentukan hasil akhir dari <span class=\"font-mono font-bold bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200 text-indigo-700\">18 × 5 ÷ 3 + 24 − 15</span>.",
+                options: ["32", "39", "45", "51"],
+                correct: 1, // 39
+                hint: "Selesaikan perkalian dan pembagian dari kiri ke kanan terlebih dahulu.",
+                explanation: "1) Perkalian: 18 × 5 = 90<br>2) Pembagian: 90 ÷ 3 = 30<br>3) Tambah & Kurang: 30 + 24 − 15 = 54 − 15 = 39."
+            }
+        ];
+
+        // STATE VARIABLES
+        let currentIdx = 0;
+        let userAnswers = new Array(questionsData.length).fill(null);
+        let score = 0;
+        let timerSeconds = 0;
+        let timerInterval = null;
+        let isReviewed = false;
+
+        // INITIALIZATION
+        window.onload = function() {
+            renderPalette();
+        };
+
+        function startQuiz() {
+            document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+            startTimer();
+            loadQuestion(0);
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timerSeconds++;
+                const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+                const secs = String(timerSeconds % 60).padStart(2, '0');
+                document.getElementById('timerText').innerText = `${mins}:${secs}`;
+            }, 1000);
+        }
+
+        function renderPalette() {
+            const paletteEl = document.getElementById('questionPalette');
+            paletteEl.innerHTML = '';
+
+            questionsData.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `palette-btn-${idx}`;
+                btn.className = `w-8 h-8 rounded-lg text-xs font-bold transition flex items-center justify-center border ${
+                    idx === currentIdx 
+                        ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' 
+                        : userAnswers[idx] !== null 
+                            ? 'bg-emerald-100 text-emerald-800 border-emerald-300' 
+                            : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+                }`;
+                btn.innerText = idx + 1;
+                btn.onclick = () => jumpToQuestion(idx);
+                paletteEl.appendChild(btn);
+            });
+        }
+
+        function updatePaletteStyles() {
+            questionsData.forEach((q, idx) => {
+                const btn = document.getElementById(`palette-btn-${idx}`);
+                if (!btn) return;
+
+                if (idx === currentIdx) {
+                    btn.className = "w-8 h-8 rounded-lg text-xs font-bold transition flex items-center justify-center border bg-indigo-600 text-white border-indigo-600 shadow-sm ring-2 ring-indigo-300";
+                } else if (userAnswers[idx] !== null) {
+                    btn.className = "w-8 h-8 rounded-lg text-xs font-bold transition flex items-center justify-center border bg-emerald-100 text-emerald-800 border-emerald-300";
+                } else {
+                    btn.className = "w-8 h-8 rounded-lg text-xs font-bold transition flex items-center justify-center border bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100";
+                }
+            });
+        }
+
+        function loadQuestion(idx) {
+            currentIdx = idx;
+            const q = questionsData[idx];
+
+            // Progress Bar
+            const progress = Math.round(((idx + 1) / questionsData.length) * 100);
+            document.getElementById('quizProgressBar').style.width = `${progress}%`;
+
+            // Meta Info
+            document.getElementById('questionCategory').innerText = q.category;
+            document.getElementById('questionCounterText').innerText = `Soal ${idx + 1} dari ${questionsData.length}`;
+            document.getElementById('questionText').innerHTML = q.question;
+
+            // Reset Hint
+            document.getElementById('hintBox').classList.add('hidden');
+            document.getElementById('hintContent').innerText = q.hint;
+
+            // Render Options
+            const grid = document.getElementById('optionsGrid');
+            grid.innerHTML = '';
+
+            q.options.forEach((optText, optIdx) => {
+                const optBtn = document.createElement('button');
+                optBtn.className = getOptionStyle(idx, optIdx);
+                optBtn.disabled = userAnswers[idx] !== null && !isReviewed;
+                optBtn.onclick = () => selectOption(optIdx);
+
+                const label = String.fromCharCode(65 + optIdx); // A, B, C, D
+                optBtn.innerHTML = `
+                    <span class="w-6 h-6 rounded-lg bg-slate-200/60 font-bold text-slate-700 flex items-center justify-center text-xs flex-shrink-0">${label}</span>
+                    <span class="font-medium text-xs sm:text-sm text-left">${optText}</span>
+                `;
+                grid.appendChild(optBtn);
+            });
+
+            // Explanation Box
+            const expBox = document.getElementById('explanationBox');
+            if (userAnswers[idx] !== null) {
+                expBox.classList.remove('hidden');
+                document.getElementById('explanationContent').innerHTML = q.explanation;
+                
+                if (userAnswers[idx] === q.correct) {
+                    expBox.className = "p-4 rounded-2xl border text-xs sm:text-sm space-y-2 animate-fadeIn mb-6 bg-emerald-50 border-emerald-200 text-emerald-900";
+                    document.getElementById('explanationIcon').innerText = "✅";
+                } else {
+                    expBox.className = "p-4 rounded-2xl border text-xs sm:text-sm space-y-2 animate-fadeIn mb-6 bg-rose-50 border-rose-200 text-rose-900";
+                    document.getElementById('explanationIcon').innerText = "❌";
+                }
+            } else {
+                expBox.classList.add('hidden');
+            }
+
+            // Controls
+            document.getElementById('prevBtn').disabled = (idx === 0);
+            if (idx === questionsData.length - 1) {
+                document.getElementById('nextBtn').classList.add('hidden');
+                document.getElementById('finishBtn').classList.remove('hidden');
+            } else {
+                document.getElementById('nextBtn').classList.remove('hidden');
+                document.getElementById('finishBtn').classList.add('hidden');
+            }
+
+            updatePaletteStyles();
+        }
+
+        function getOptionStyle(qIdx, optIdx) {
+            const base = "option-btn p-3.5 rounded-2xl border flex items-center gap-3 w-full text-slate-700 ";
+            const selected = userAnswers[qIdx];
+
+            if (selected === null) {
+                return base + "bg-white border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/30";
+            }
+
+            const correct = questionsData[qIdx].correct;
+
+            if (optIdx === correct) {
+                return base + "bg-emerald-100 border-emerald-500 text-emerald-900 font-bold ring-2 ring-emerald-300";
+            }
+            if (optIdx === selected && selected !== correct) {
+                return base + "bg-rose-100 border-rose-400 text-rose-900 font-bold";
+            }
+            return base + "bg-slate-50 border-slate-200 opacity-60";
+        }
+
+        function selectOption(optIdx) {
+            if (userAnswers[currentIdx] !== null) return; // Prevent changing after answer
+
+            userAnswers[currentIdx] = optIdx;
+            
+            // Calculate live score
+            if (optIdx === questionsData[currentIdx].correct) {
+                score += 10;
+                document.getElementById('headerScore').innerText = score;
+            }
+
+            loadQuestion(currentIdx);
+        }
+
+        function toggleHint() {
+            const hintBox = document.getElementById('hintBox');
+            hintBox.classList.toggle('hidden');
+        }
+
+        function jumpToQuestion(idx) {
+            loadQuestion(idx);
+        }
+
+        function prevQuestion() {
+            if (currentIdx > 0) loadQuestion(currentIdx - 1);
+        }
+
+        function nextQuestion() {
+            if (currentIdx < questionsData.length - 1) loadQuestion(currentIdx + 1);
+        }
+
+        function submitQuiz() {
+            clearInterval(timerInterval);
+
+            // Calculate final statistics
+            let correctCount = 0;
+            let answeredCount = 0;
+
+            userAnswers.forEach((ans, i) => {
+                if (ans !== null) {
+                    answeredCount++;
+                    if (ans === questionsData[i].correct) correctCount++;
+                }
+            });
+
+            const accuracy = Math.round((correctCount / questionsData.length) * 100);
+
+            // Render Result Screen
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.remove('hidden');
+
+            document.getElementById('finalScoreText').innerText = score;
+            document.getElementById('finalAccuracyText').innerText = `Akurasi Jawaban: ${accuracy}%`;
+            document.getElementById('statCorrect').innerText = correctCount;
+            document.getElementById('statWrong').innerText = questionsData.length - correctCount;
+            document.getElementById('statAnswered').innerText = `${answeredCount} / ${questionsData.length}`;
+            
+            const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+            const secs = String(timerSeconds % 60).padStart(2, '0');
+            document.getElementById('statTime').innerText = `${mins}:${secs}`;
+
+            // Trigger Confetti
+            if (accuracy >= 70) {
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+            }
+        }
+
+        function reviewAnswers() {
+            isReviewed = true;
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+            loadQuestion(0);
+        }
+
+        function restartQuiz() {
+            currentIdx = 0;
+            userAnswers = new Array(questionsData.length).fill(null);
+            score = 0;
+            timerSeconds = 0;
+            isReviewed = false;
+
+            document.getElementById('headerScore').innerText = '0';
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('welcomeScreen').classList.remove('hidden');
+            
+            renderPalette();
+        }
+    </script>
+</body>
+</html>
